@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Well Do You Know Harees?</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#2193b0,#6dd5ed);
+    margin:0;
+    padding:20px;
+    color:white;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+}
+
+h1{
+    text-align:center;
+}
+
+input[type=text]{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.question{
+    background:rgba(255,255,255,0.1);
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:#1f8a38;
+}
+
+#result{
+    margin-top:20px;
+    white-space:pre-line;
+    font-size:20px;
+    text-align:center;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    background:white;
+    color:black;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>💙 How Well Do You Know Harees? 💙</h1>
+
+<input type="text" id="name" placeholder="Enter Your Name">
+
+<div class="question">
+<h3>1. What is Harees's Favorite Color? 🎨</h3>
+<input type="radio" name="q1" value="Blue"> Blue<br>
+<input type="radio" name="q1" value="Black"> Black<br>
+<input type="radio" name="q1" value="Red"> Red
+</div>
+
+<div class="question">
+<h3>2. What is Harees's Favorite Food? 🍛</h3>
+<input type="radio" name="q2" value="Biryani"> Biryani<br>
+<input type="radio" name="q2" value="Pizza"> Pizza<br>
+<input type="radio" name="q2" value="Burger"> Burger
+</div>
+
+<div class="question">
+<h3>3. What is Harees's Dream? ♻️</h3>
+<input type="radio" name="q3" value="Waste Recycling Factory"> Start a Waste Recycling Factory<br>
+<input type="radio" name="q3" value="Doctor"> Doctor<br>
+<input type="radio" name="q3" value="Pilot"> Pilot
+</div>
+
+<div class="question">
+<h3>4. Which Place Does Harees Love Most? 🏔️</h3>
+<input type="radio" name="q4" value="Kashmir"> Kashmir & Hill Stations<br>
+<input type="radio" name="q4" value="Beach"> Beach<br>
+<input type="radio" name="q4" value="City"> City
+</div>
+
+<div class="question">
+<h3>5. What is Harees's Favorite Hobby? 🏺</h3>
+<input type="radio" name="q5" value="Collecting Antique Things"> Collecting Antique Things<br>
+<input type="radio" name="q5" value="Gaming"> Gaming<br>
+<input type="radio" name="q5" value="Reading"> Reading
+</div>
+
+<center>
+<button onclick="checkQuiz()">Submit Quiz</button>
+</center>
+
+<div id="result"></div>
+
+<h2>🏆 Leaderboard</h2>
+
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody id="leaderboard"></tbody>
+</table>
+
+</div>
+
+<script>
+
+const answers = {
+q1:"Blue",
+q2:"Biryani",
+q3:"Waste Recycling Factory",
+q4:"Kashmir",
+q5:"Collecting Antique Things"
+};
+
+function checkQuiz(){
+
+let name=document.getElementById("name").value.trim();
+
+if(name===""){
+alert("Please Enter Your Name");
+return;
+}
+
+let score=0;
+
+for(let key in answers){
+
+let selected=document.querySelector(`input[name="${key}"]:checked`);
+
+if(selected && selected.value===answers[key]){
+score++;
+}
+
+}
+
+let msg="";
+
+if(score===5){
+
+msg=`🌟 ${name}
+
+நீ என்னை பற்றி மட்டும் இல்லை...
+என் கனவுகளையும்,
+என் விருப்பங்களையும்,
+என் எண்ணங்களையும் நன்றாக அறிந்திருக்கிறாய்.
+
+உன்னைப் போன்ற நண்பர் கிடைத்தது என் அதிர்ஷ்டம் ❤️🤝
+
+🏆 Best Friend Forever 🏆`;
+
+}
+else if(score>=4){
+
+msg=`😍 ${name}
+
+நீ என்னை நன்றாக அறிவாய்.
+இன்னும் கொஞ்சம் தெரிந்துகொண்டால் Best Friend ஆகிடுவாய்!`;
+
+}
+else if(score>=2){
+
+msg=`😊 ${name}
+
+நல்ல முயற்சி.
+இன்னும் கொஞ்சம் Harees பற்றி தெரிந்துகொள்ள வேண்டும்.`;
+
+}
+else{
+
+msg=`😂 ${name}
+
+மீண்டும் முயற்சி செய்.
+Harees பற்றி இன்னும் நிறைய தெரிந்துகொள்ள வேண்டியுள்ளது.`;
+
+}
+
+document.getElementById("result").innerText =
+`${msg}
+
+Score : ${score}/5`;
+
+let leaderboard =
+JSON.parse(localStorage.getItem("hareesLeaderboard")) || [];
+
+leaderboard.push({
+name:name,
+score:score
+});
+
+leaderboard.sort((a,b)=>b.score-a.score);
+
+localStorage.setItem(
+"hareesLeaderboard",
+JSON.stringify(leaderboard)
+);
+
+loadLeaderboard();
+}
+
+function loadLeaderboard(){
+
+let leaderboard =
+JSON.parse(localStorage.getItem("hareesLeaderboard")) || [];
+
+let html="";
+
+leaderboard.forEach((item,index)=>{
+
+html += `
+<tr>
+<td>${index+1}</td>
+<td>${item.name}</td>
+<td>${item.score}/5</td>
+</tr>
+`;
+
+});
+
+document.getElementById("leaderboard").innerHTML = html;
+}
+
+loadLeaderboard();
+
+</script>
+
+</body>
+</html>
